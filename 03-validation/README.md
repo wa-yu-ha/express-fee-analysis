@@ -40,6 +40,7 @@
     07_figs.py          稳定性对照图 fig7
     08_build_report.py  生成第 5 章报告 Word
   output/               全部分析产物 + figs/
+  assets/echarts.min.js ECharts 5.5.0（离线 HTML 的内嵌依赖，随仓库提供）
   report/templates/报告书模板.docx   课程发放的报告书模板副本
   docs/                 运行记录、复跑证据、自主判断与质疑、AI 使用说明、上下游交接
 ```
@@ -47,6 +48,15 @@
 ## 四、如何从零复跑
 
 前置：Python 3.10+，依赖 `pandas numpy scipy matplotlib python-docx`（实测 pandas 3.1.2、numpy 2.x、scipy 1.18.1、matplotlib 3.11.2、python-docx 1.2.0）。
+
+**不需要额外准备 ECharts**：`03_build_html.py` 默认读取仓库内的 `03-validation/assets/echarts.min.js`（版本 5.5.0，已随本 PR 提交，约 1.0 MB）。若该文件缺失或要换版本，可执行：
+
+```bash
+# 只在该文件缺失时才需要；放到 03-validation/assets/ 下即可
+curl -L -o 03-validation/assets/echarts.min.js https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js
+```
+
+也可用 `--echarts <路径>` 或环境变量 `ECHARTS_JS` 指向其他位置的副本；找不到文件时脚本会直接给出提示与下载地址，不会静默失败。
 
 脚本全部按**仓库相对路径**定位：`_paths.py` 以自身位置推导出 `03-validation/` 与仓库根，原始数据固定读仓库根的 `data/raw/10_快递费用统计系统.csv`，模板读 `03-validation/report/templates/报告书模板.docx`。因此在任意克隆路径下都能直接跑，无需改代码。
 
@@ -78,17 +88,24 @@ python 03-validation/code/08_build_report.py
 | ⑤ H1 应按探索性比较表述 | 报告与假设表统一写“双侧 p=0.0913，0.05 水平未达显著，作探索性比较，不作显著性结论” | `hypothesis.json.rule1.conclusion_tag`、报告 5.6 节 |
 | ⑥ Word 封面年级班级 | 改为「2026级 软件2601」 | `08_build_report.py` 第 38 行 |
 | ⑦ 重提时附复跑证据并关联 #3 | 新增 `docs/复跑证据.md`，PR 正文写运行命令、关键输出与 Issue 关联 | `docs/复跑证据.md` |
+| ⑧ 清洗日期汇总仍 TypeError | `01_clean.py` 先把日期解析为 datetime，再对**有效日期**取 min/max 并格式化为字符串，摘要另加 `date_valid` 计数 | `output/清洗摘要.json` 的 `date_min/date_max/date_valid` |
+| ⑨ HTML 依赖系统 TEMP 的 echarts.min.js | 改为仓库内 `assets/echarts.min.js`（5.5.0），支持 `--echarts`/`ECHARTS_JS` 覆盖，缺文件时给出下载提示；版本与放置位置见第四节 | `03_build_html.py` 顶部、`assets/echarts.min.js` |
+| ⑩ 报告与修订表旧表述 | 正文写明 61 条 = 33 条 350 元封顶 + 28 条负值置空、异常组均值有效样本 n=33；修订表新增 R4：剔除 350 元后中位数保持 21.30 元，但公司均值第一名由京东变圆通 | 报告 5.5 节、`output/结论修订记录.csv` R4 |
 
-## 六、复跑后的关键输出（与本次提交一致）
+## 六、从空输出目录复跑（与本次提交一致）
+
+删除 `03-validation/output/` 后按顺序执行，7 个脚本全部 exit 0：
 
 ```
-raw_rows 6293 → clean_rows 6195；金额有效 6167；日期有效 6046；23 个月（2025-01 ~ 2026-11）
-整体：合计 142,990.70 元、均值 23.19、中位数 21.30、max 350、min 8、Q1 14.8、Q3 28.3
-峰值 2025-03：306 条记录 / 304 条有效金额，合计 7,900.0 元；谷值 2026-02：212 条 / 4,869.0 元
-月度记录数变异系数 7.93%；2025 年 3,150 条、2026 年（11 个月）2,896 条，同比 +0.29%
-异常 61 条（0.98%）= 350 元封顶 33 条 + 负值置空 28 条；异常组均值 350.00（n=33）、正常组 21.43（n=6,134）
-H1 京东 24.50 元（n=849）vs 申通 21.98 元（n=366）：t=1.690、双侧 p=0.0913、d=0.086、MWU p=0.375
-   剔除封顶值后差 0.33 元（p=0.502），均值最高变为圆通 21.68 元，极差 0.60 元
+01_clean.py       清洗摘要：raw 6293 → clean 6195，date_min 2025-01-01、date_max 2026-11-30、date_valid 6046
+02_analyze.py     analysis.json：6167 条有效金额、23 个月
+06_hypothesis.py  hypothesis.json + 3 张 CSV：9 组对照、4 条修订记录（含 R4）
+03_build_html.py  ECharts: 03-validation/assets/echarts.min.js → HTML 1048.3 KB、7 张图
+04_figs.py        fig1/fig2/fig3/fig6
+07_figs.py        fig7_stability（23 个月，18 个正差）
+08_build_report.py 第 5 章 Word 544 KB
 ```
+
+关键数值：整体合计 142,990.70 元、均值 23.19、中位数 21.30；峰值 2025-03 为 **306 条记录 / 304 条有效金额**，合计 7,900.0 元；谷值 2026-02 为 212 条 / 4,869.0 元；月度变异系数 7.93%；异常 61 条（0.98%）= 33 条 350 元封顶 + 28 条负值置空，异常组均值 350.00 元（n=33）；H1 京东 24.50（n=849）vs 申通 21.98（n=366），t=1.690、双侧 p=0.0913、d=0.086、MWU p=0.375；剔除封顶值后差 0.33 元（p=0.502），均值最高变为圆通 21.68 元、极差 0.60 元。
 
 `output/快递费用_清洗后.csv` 共 6,195 行 × 10 列，SHA256 前 16 位 `3f8e6fa5762924b4`，可用于核对是否同一份数据。
