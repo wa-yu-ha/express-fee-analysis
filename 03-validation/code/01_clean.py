@@ -208,7 +208,12 @@ summary = {
     "company_unknown": int((df['company'] == '未知公司').sum()),
     "amount_missing_after": int(df['amount'].isna().sum()),
     "outlier_rows": int(df['is_outlier'].sum()),
-    "date_min": df['date'].min(), "date_max": df['date'].max(),
+    # 日期列含字符串与缺失，先解析为 datetime 再取极值，避免 min/max 抛 TypeError
+    "date_min": (lambda s: s.min().strftime('%Y-%m-%d') if s.notna().any() else None)(
+        pd.to_datetime(df['date'], errors='coerce')),
+    "date_max": (lambda s: s.max().strftime('%Y-%m-%d') if s.notna().any() else None)(
+        pd.to_datetime(df['date'], errors='coerce')),
+    "date_valid": int(pd.to_datetime(df['date'], errors='coerce').notna().sum()),
     "log_rows": len(logs),
 }
 json.dump(summary, open(os.path.join(OUT, '清洗摘要.json'), 'w', encoding='utf-8'),

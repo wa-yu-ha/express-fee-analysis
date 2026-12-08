@@ -226,6 +226,27 @@ for rv in H['revisions']:
                            f'（约 {(H["kpi_all_mean"]/H["kpi_clean_mean"]-1)*100:.1f}%），但对中位数与分组排序无实质影响；'
                            '因此“显著抬高”应限定为“对均值有约 1—2 元量级的影响”。')
 
+# R4：剔除 350 元封顶值后“最贵的公司”是否改变（组长退回项）
+clean_rank = df.loc[df['amount'] < 200].groupby('company')['amount'].agg(['count', 'mean', 'median'])
+clean_rank = clean_rank[(clean_rank['count'] >= 30) & (clean_rank.index != '未知公司')]
+top_all = df[df['company'] != '未知公司'].groupby('company')['amount'].mean().idxmax()
+top_clean = clean_rank['mean'].idxmax()
+_g_all = df[df['company'] != '未知公司'].groupby('company')['amount'].mean()
+gap_all = float(_g_all.max() - _g_all.min())
+H['revisions'].append({
+    '编号': 'R4',
+    '初稿结论': f'均值最高的是{top_all}，可直接称为“最贵的快递公司”',
+    '反向检验做法': '剔除 33 条 350 元封顶值后重算各公司均值与中位数，比较“最贵”的归属',
+    '检验结果': (f'剔除后均值第一名由 {top_all}（{df[df["company"]==top_all]["amount"].mean():.2f} 元）'
+                 f'变为 {top_clean}（{clean_rank.loc[top_clean, "mean"]:.2f} 元）；'
+                 f'均值极差由 {gap_all:.2f} 元收缩到 {clean_rank["mean"].max()-clean_rank["mean"].min():.2f} 元；'
+                 f'整体中位数前后均为 {H["kpi_median"]:.2f} 元（剔除后 {H["kpi_clean_median"]:.2f} 元）'),
+    '是否修正': '是',
+    '修订后表述': (f'“最贵”随口径变化：含 350 元封顶值时 {top_all} 均值最高，剔除后由 {top_clean} 居首，'
+                   '而整体中位数始终保持 21.30 元不变。因此不能给出“某家公司最贵”的结论，只能说 7 家公司的典型费用都在 21 元上下。'),
+    '理由': '均值对 350 元封顶值的落点极敏感，排序在剔除后即改变；中位数不变说明公司间差异本身很小。',
+})
+
 json.dump(H, open(os.path.join(OUT, 'hypothesis.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # CSV 交付：假设验证表、稳定性检验、结论修订记录
@@ -235,7 +256,7 @@ hyp_rows = [
      f'Welch t 检验 p={H["rule1"]["p"]:.3g}',
      f'中位数仅差 {H["rule1"]["median_diff"]:.2f} 元；Cohen d={H["rule1"]["cohen_d"]:.3f}（可忽略）；'
      f'剔除异常后差 {H["reverse"]["clean_diff"]:.2f} 元；逐月仅 {H["reverse"]["month_pos"]}/{H["reverse"]["month_n"]} 个月为正差',
-     '方向统计显著但效应量可忽略，不支持“更贵”表述'],
+     f'未达显著（双侧 p={H["rule1"]["p"]:.4f}），效应量可忽略，不支持“更贵”表述；按探索性比较对待'],
     ['H2', '2026-02 低谷源于寒假，月度存在季节性',
      f'2026-02 记录数 {H["rule2"]["feb_2026_count"]} 最低、费用合计 {H["rule2"]["low_sum"]:,.0f} 元最低',
      f'2025-02 为 {H["rule2"]["feb_2025_count"]} 条，非该年最低；变异系数 {H["rule2"]["cv_count"]:.2f}%；四季度差 <11 条',
@@ -246,7 +267,7 @@ hyp_rows = [
      f'各公司份额标准差均值 {H["rule3"]["share_std_avg"]:.2f} 个百分点',
      '不成立：份额结构稳定，组合差异来自份额基数'],
     ['H4', '异常值显著抬高整体平均费用',
-     f'异常组均值 {H["rule4"]["outlier_mean"]:.2f} 元 对 正常组 {H["rule4"]["normal_mean"]:.2f} 元，差 {H["rule4"]["gap"]:.2f} 元',
+     f'异常组均值 {H["rule4"]["outlier_mean"]:.2f} 元（有效样本 n={H["rule4"]["outlier_valid_n"]}）对正常组 {H["rule4"]["normal_mean"]:.2f} 元（n={H["rule4"]["normal_valid_n"]}），差 {H["rule4"]["gap"]:.2f} 元',
      f'异常占比仅 {H["rule4"]["outlier_share"]:.2f}%；剔除后整体均值由 {H["kpi_all_mean"]:.2f} 降至 {H["kpi_clean_mean"]:.2f} 元；中位数不变',
      '部分成立：仅影响均值 1—2 元，不影响中位数与排序'],
 ]

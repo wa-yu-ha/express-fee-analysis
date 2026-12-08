@@ -1,13 +1,26 @@
 # -*- coding: utf-8 -*-
 """生成离线自包含可视化 HTML（内嵌 ECharts，无需联网）。"""
-import json, io, sys, os
+import json, io, sys, os, argparse
 import _paths  # 统一路径：仓库相对路径
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 BASE = str(_paths.VDIR)
 OUT = os.path.join(BASE, "output")
+
+# ECharts 依赖：默认用仓库内的 03-validation/assets/echarts.min.js（5.5.0，随仓库提供），
+# 也可用 --echarts 或环境变量 ECHARTS_JS 指向其他副本。
+_ap = argparse.ArgumentParser(description='生成离线可视化 HTML')
+_ap.add_argument('--echarts', default=None, help='echarts.min.js 路径（默认 03-validation/assets/echarts.min.js）')
+_args, _ = _ap.parse_known_args()
+ECHARTS_JS = (_args.echarts or os.environ.get('ECHARTS_JS')
+              or os.path.join(BASE, 'assets', 'echarts.min.js'))
+if not os.path.isfile(ECHARTS_JS):
+    sys.exit(f'找不到 ECharts 文件：{ECHARTS_JS}\n'
+             '请从 https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js 下载 5.5.0 版，'
+             '放到 03-validation/assets/echarts.min.js，或用 --echarts 指定路径。')
+ECHARTS = open(ECHARTS_JS, encoding='utf-8').read()
+print('ECharts:', ECHARTS_JS)
 R = json.load(open(os.path.join(OUT, 'analysis.json'), encoding='utf-8'))
-ECHARTS = open(os.path.join(os.environ['TEMP'], 'echarts.min.js'), encoding='utf-8').read()
 YOY = (R['year_compare']['2026']['mean_of_total'] / R['year_compare']['2025']['mean_of_total'] - 1) * 100
 # 同口径（1–11 月）月均费用合计
 def jan_nov_mean(year):
