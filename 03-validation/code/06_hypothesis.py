@@ -108,6 +108,10 @@ H['rule4'] = {
     'gap': round(float(out['amount'].mean() - nor['amount'].mean()), 2),
     'by_type': {k: int(v) for k, v in out['type'].value_counts().items()},
     'by_company_count': {k: int(v) for k, v in out['company'].value_counts().items()},
+    # 350 元封顶值单独计数（与“全部异常”区分：如京东 11 条异常中仅 8 条为封顶值）
+    'cap350_by_co': {k: int(v) for k, v in df.loc[df['amount'] == 350, 'company'].value_counts().items()},
+    'cap350_rate_by_co': {k: round(v / df['company'].value_counts().loc[k] * 100, 2)
+                          for k, v in df.loc[df['amount'] == 350, 'company'].value_counts().items()},
     'rate_by_co': {k: round(v / df['company'].value_counts().loc[k] * 100, 2) for k, v in out['company'].value_counts().items()},
 }
 
@@ -223,8 +227,9 @@ for rv in H['revisions']:
         rv['检验结果'] = (f'全样本均值 {H["kpi_all_mean"]:.2f} 元，剔除 350 元封顶值后 {H["kpi_clean_mean"]:.2f} 元，'
                           f'差 {H["kpi_all_mean"] - H["kpi_clean_mean"]:.2f} 元；中位数前后分别为 {H["kpi_median"]:.2f} 元与 {H["kpi_clean_median"]:.2f} 元')
         rv['修订后表述'] = (f'异常值使算术平均被抬高约 {H["kpi_all_mean"] - H["kpi_clean_mean"]:.2f} 元'
-                           f'（约 {(H["kpi_all_mean"]/H["kpi_clean_mean"]-1)*100:.1f}%），但对中位数与分组排序无实质影响；'
-                           '因此“显著抬高”应限定为“对均值有约 1—2 元量级的影响”。')
+                           f'（约 {(H["kpi_all_mean"]/H["kpi_clean_mean"]-1)*100:.1f}%）；整体中位数始终保持 21.30 元不变，'
+                           '但公司均值排序会改变——剔除 350 元封顶值后第一名由京东物流变为圆通速递（见 R4）。'
+                           '因此“显著抬高”应限定为“对均值有约 1—2 元量级的影响，且会改变公司均值排序”。')
 
 # R4：剔除 350 元封顶值后“最贵的公司”是否改变（组长退回项）
 clean_rank = df.loc[df['amount'] < 200].groupby('company')['amount'].agg(['count', 'mean', 'median'])
@@ -269,7 +274,7 @@ hyp_rows = [
     ['H4', '异常值显著抬高整体平均费用',
      f'异常组均值 {H["rule4"]["outlier_mean"]:.2f} 元（有效样本 n={H["rule4"]["outlier_valid_n"]}）对正常组 {H["rule4"]["normal_mean"]:.2f} 元（n={H["rule4"]["normal_valid_n"]}），差 {H["rule4"]["gap"]:.2f} 元',
      f'异常占比仅 {H["rule4"]["outlier_share"]:.2f}%；剔除后整体均值由 {H["kpi_all_mean"]:.2f} 降至 {H["kpi_clean_mean"]:.2f} 元；中位数不变',
-     '部分成立：仅影响均值 1—2 元，不影响中位数与排序'],
+     '部分成立：均值抬高 1.76 元、中位数不变，但公司均值排序由京东改为圆通'],
 ]
 pd.DataFrame(hyp_rows, columns=['编号', '假设', '支持证据', '反对证据', '判定']).to_csv(
     os.path.join(OUT, '假设验证表.csv'), index=False, encoding='utf-8-sig')
