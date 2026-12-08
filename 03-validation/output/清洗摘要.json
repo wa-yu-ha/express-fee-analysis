@@ -1,0 +1,13 @@
+{
+  "raw_rows": 6293,
+  "clean_rows": 6195,
+  "dropped_dup": 73,
+  "dropped_amount_missing": 25,
+  "date_missing": 149,
+  "company_unknown": 120,
+  "amount_missing_after": 28,
+  "outlier_rows": 61,
+  "date_min": "2025-01-01",
+  "date_max": "2026-11-30",
+  "log_rows": 921
+}
