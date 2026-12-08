@@ -91,6 +91,9 @@ python 03-validation/code/08_build_report.py
 | ⑧ 清洗日期汇总仍 TypeError | `01_clean.py` 先把日期解析为 datetime，再对**有效日期**取 min/max 并格式化为字符串，摘要另加 `date_valid` 计数 | `output/清洗摘要.json` 的 `date_min/date_max/date_valid` |
 | ⑨ HTML 依赖系统 TEMP 的 echarts.min.js | 改为仓库内 `assets/echarts.min.js`（5.5.0），支持 `--echarts`/`ECHARTS_JS` 覆盖，缺文件时给出下载提示；版本与放置位置见第四节 | `03_build_html.py` 顶部、`assets/echarts.min.js` |
 | ⑩ 报告与修订表旧表述 | 正文写明 61 条 = 33 条 350 元封顶 + 28 条负值置空、异常组均值有效样本 n=33；修订表新增 R4：剔除 350 元后中位数保持 21.30 元，但公司均值第一名由京东变圆通 | 报告 5.5 节、`output/结论修订记录.csv` R4 |
+| ⑪ 结论 5 仍写“全部为 350 元封顶值” | 改为“61 条由 33 条 350 元封顶值与 28 条负值置空构成，异常组金额均值基于 33 条有效金额” | 报告结论 5 |
+| ⑫ 京东 11 条异常被当成 11 条封顶值 | 新增 `cap350_by_co` / `cap350_rate_by_co`，表 1 增“封顶占/%”列，正文区分“异常率”与“封顶值占比”（京东 11 条异常／8 条封顶，1.29% / 0.94%） | 报告表 1、5.2 节、`hypothesis.json.rule4` |
+| ⑬ R3 与 R4 表述冲突、H4 判定旧表述 | R3 改为“中位数保持 21.30，但公司均值第一名由京东变圆通（见 R4）”；H4 判定改为“均值抬高 1.76 元、中位数不变，但排序由京东改为圆通” | `output/结论修订记录.csv`、`output/假设验证表.csv` |
 
 ## 六、从空输出目录复跑（与本次提交一致）
 
