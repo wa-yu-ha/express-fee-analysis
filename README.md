@@ -32,6 +32,14 @@
 
 ## 组员沟通与 AI 协作
 
+### 每次开工前先同步
+
+1. 开始新任务、继续上次工作或交给 AI 修改前，先拉取统一仓库最新的 `main` 和自己的远端开发分支，把最新 `main` 同步进当前开发分支。使用 fork 的组员先从上游仓库同步，保留自己的本地修改。
+2. 看一遍其他岗位最新的 [Issues](https://github.com/yangyishuo1124/express-fee-analysis/issues) 和 [PR](https://github.com/yangyishuo1124/express-fee-analysis/pulls)，确认哪些成果已合并、哪些还在审核，以及最新交接文件、数据口径和待定问题。先把这些进度同步给正在帮你做任务的 AI，再让它继续。需要用尚在审核的成果时，在对应 Issue 或 PR 确认版本。
+3. 如果上游的清洗规则、字段或统计口径有更新，先更新输入并复跑受影响的结果，然后继续开发。把使用的提交或 PR、变更影响和复跑结果记在对应 Issue 或 PR 里。
+
+### 日常沟通与交付
+
 - 在对应的 Issue（[#1 A](https://github.com/yangyishuo1124/express-fee-analysis/issues/1)、[#2 B](https://github.com/yangyishuo1124/express-fee-analysis/issues/2)、[#3 C](https://github.com/yangyishuo1124/express-fee-analysis/issues/3)、[#4 D](https://github.com/yangyishuo1124/express-fee-analysis/issues/4)）里认领、提问、对齐统计口径和交接。需要谁确认就 @ 对方，写清具体问题、相关文件和等对方确认的事项。
 - 代码、数据产物和报告通过 PR 交付，PR 正文关联对应 Issue。审阅意见和修改回复留在 PR，写明复跑命令、关键结果及对应提交。口头或私聊定下的结论也补回对应 Issue 或 PR。
 - 可以用各自的 AI 阅读讨论、检查数据和起草回复。各负责人用本人 GitHub 账号回复，发出前核对 AI 提到的数字、运行结果和结论。过程记录以实际发生的提问、回复和验证为准。
