@@ -6,12 +6,14 @@
 
 ## 四人分工
 
-| 成员 | 职责 | 工作目录 | 开发分支 |
-| --- | --- | --- | --- |
-| A | 数据审计与清洗 | [`01-cleaning/`](01-cleaning/) | `task/a-cleaning` |
-| B | 统计与指标设计 | [`02-statistics/`](02-statistics/) | `task/b-statistics` |
-| C | 规律探索与深度验证 | [`03-validation/`](03-validation/) | `task/c-validation` |
-| D | HTML 可视化与系统集成 | [`04-dashboard/`](04-dashboard/) | `task/d-dashboard` |
+| 成员 | GitHub 账号 | 职责 | 工作目录 | 开发分支 |
+| --- | --- | --- | --- | --- |
+| A | @E1iseren | 数据审计与清洗 | [`01-cleaning/`](01-cleaning/) | `task/a-cleaning` |
+| B | @wa-yu-ha | 统计与指标设计 | [`02-statistics/`](02-statistics/) | `task/b-statistics` |
+| C | @xmh0316 | 规律探索与深度验证 | [`03-validation/`](03-validation/) | `task/c-validation` |
+| D | @262672727 | HTML 可视化与系统集成 | [`04-dashboard/`](04-dashboard/) | `task/d-dashboard` |
+
+组长账号：@yangyishuo1124。需要通知协作者时，只 @ 与当前事项有关的真实账号；不要用 `@A`、`@B`、`@C`、`@D` 等岗位简称，不要猜测账号或批量 @ 无关的人。
 
 在 [Issues](https://github.com/yangyishuo1124/express-fee-analysis/issues) 中认领对应岗位并记录问题和交接。原始资料放在 [`data/raw/`](data/raw/)，保留原始 CSV，清洗结果及各岗位交付物和过程记录放入各自目录。公开仓库禁止上传令牌、密码及个人敏感信息。
 
