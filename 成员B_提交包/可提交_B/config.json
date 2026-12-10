@@ -1,0 +1,19 @@
+{
+  "input_csv": "",
+  "abnormal_csv": "",
+  "cleaning_scheme": "keep（主方案：保留33笔高额并用is_outlier标记）",
+  "money_unit": "元",
+  "amount_missing": "exclude",
+  "missing_company_label": "(未知公司)",
+  "missing_type_label": "(未知类型)",
+  "date_missing": "exclude_from_monthly",
+  "filters": {
+    "month": "",
+    "company": "",
+    "type": "",
+    "include_abnormal": true,
+    "exclude_ids": []
+  },
+  "output_dir": "outputs",
+  "tolerance_amount": 0.01
+}
