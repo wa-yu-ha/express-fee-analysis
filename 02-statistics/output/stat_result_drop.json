@@ -1,0 +1,232 @@
+{
+  "scope": {
+    "raw_rows": 6293,
+    "clean_rows": 5853,
+    "records": 5820,
+    "exclude_outlier": true,
+    "missing_policy": "金额缺失按 exclude 处理；company 缺失行已由 A 在清洗阶段隔离，不在 cleaned.csv 中",
+    "input_csv": "../01-cleaning/results/cleaned.csv",
+    "input_sha256": "69830776b40512eba1f567df2bc57c0fe9eaf273bb77ce2b81c4c1aca70621c9",
+    "filters": {
+      "month": "",
+      "company": "",
+      "type": "",
+      "include_abnormal": true,
+      "exclude_ids": []
+    },
+    "generated_at": "2026-12-11 20:57:04"
+  },
+  "kpi": {
+    "count": 5820,
+    "sum": 124956.7,
+    "mean": 21.47,
+    "median": 21.3,
+    "max": 35.0,
+    "min": 8.0
+  },
+  "byCompany": [
+    {
+      "company": "中通快递",
+      "count": 1022,
+      "share": 0.175601,
+      "mean": 21.34,
+      "median": 21.2
+    },
+    {
+      "company": "京东物流",
+      "count": 816,
+      "share": 0.140206,
+      "mean": 21.42,
+      "median": 21.6
+    },
+    {
+      "company": "圆通速递",
+      "count": 836,
+      "share": 0.143643,
+      "mean": 21.72,
+      "median": 21.8
+    },
+    {
+      "company": "申通快递",
+      "count": 355,
+      "share": 0.060997,
+      "mean": 21.07,
+      "median": 20.3
+    },
+    {
+      "company": "邮政EMS",
+      "count": 471,
+      "share": 0.080928,
+      "mean": 21.1,
+      "median": 20.9
+    },
+    {
+      "company": "韵达快递",
+      "count": 709,
+      "share": 0.121821,
+      "mean": 21.66,
+      "median": 21.7
+    },
+    {
+      "company": "顺丰速运",
+      "count": 1611,
+      "share": 0.276804,
+      "mean": 21.56,
+      "median": 21.3
+    }
+  ],
+  "byMonth": [
+    {
+      "month": "2025-01",
+      "count": 236,
+      "sum": 4833.9,
+      "mean": 20.48
+    },
+    {
+      "month": "2025-02",
+      "count": 248,
+      "sum": 5164.2,
+      "mean": 20.82
+    },
+    {
+      "month": "2025-03",
+      "count": 295,
+      "sum": 6394.0,
+      "mean": 21.67
+    },
+    {
+      "month": "2025-04",
+      "count": 246,
+      "sum": 5136.7,
+      "mean": 20.88
+    },
+    {
+      "month": "2025-05",
+      "count": 237,
+      "sum": 5145.1,
+      "mean": 21.71
+    },
+    {
+      "month": "2025-06",
+      "count": 262,
+      "sum": 5432.8,
+      "mean": 20.74
+    },
+    {
+      "month": "2025-07",
+      "count": 259,
+      "sum": 5589.7,
+      "mean": 21.58
+    },
+    {
+      "month": "2025-08",
+      "count": 251,
+      "sum": 5452.5,
+      "mean": 21.72
+    },
+    {
+      "month": "2025-09",
+      "count": 253,
+      "sum": 5343.2,
+      "mean": 21.12
+    },
+    {
+      "month": "2025-10",
+      "count": 260,
+      "sum": 5669.7,
+      "mean": 21.81
+    },
+    {
+      "month": "2025-11",
+      "count": 227,
+      "sum": 4848.3,
+      "mean": 21.36
+    },
+    {
+      "month": "2025-12",
+      "count": 262,
+      "sum": 5601.2,
+      "mean": 21.38
+    },
+    {
+      "month": "2026-01",
+      "count": 266,
+      "sum": 5705.8,
+      "mean": 21.45
+    },
+    {
+      "month": "2026-02",
+      "count": 204,
+      "sum": 4403.1,
+      "mean": 21.58
+    },
+    {
+      "month": "2026-03",
+      "count": 276,
+      "sum": 6033.9,
+      "mean": 21.86
+    },
+    {
+      "month": "2026-04",
+      "count": 232,
+      "sum": 5166.2,
+      "mean": 22.27
+    },
+    {
+      "month": "2026-05",
+      "count": 251,
+      "sum": 5358.3,
+      "mean": 21.35
+    },
+    {
+      "month": "2026-06",
+      "count": 245,
+      "sum": 5132.2,
+      "mean": 20.95
+    },
+    {
+      "month": "2026-07",
+      "count": 273,
+      "sum": 6106.4,
+      "mean": 22.37
+    },
+    {
+      "month": "2026-08",
+      "count": 223,
+      "sum": 4812.0,
+      "mean": 21.58
+    },
+    {
+      "month": "2026-09",
+      "count": 258,
+      "sum": 5645.4,
+      "mean": 21.88
+    },
+    {
+      "month": "2026-10",
+      "count": 288,
+      "sum": 6158.2,
+      "mean": 21.38
+    },
+    {
+      "month": "2026-11",
+      "count": 268,
+      "sum": 5823.9,
+      "mean": 21.73
+    }
+  ],
+  "byType": [
+    {
+      "type": "寄件",
+      "count": 2499,
+      "sum": 53656.6,
+      "mean": 21.47
+    },
+    {
+      "type": "收件",
+      "count": 3321,
+      "sum": 71300.1,
+      "mean": 21.47
+    }
+  ]
+}
