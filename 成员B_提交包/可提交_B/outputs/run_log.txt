@@ -1,2 +1,0 @@
-2026-12-10 18:29:33 | 输入=C:\Users\WJXLOVE\WorkBuddy\2026-12-10-18-03-07\02-statistics\复核数据\cleaned_keep.csv | 输入行数=5853 | 筛选后=5853 | 方案=keep（主方案：保留33笔高额并用is_outlier标记） | 筛选={"month": "", "company": "", "type": "", "include_abnormal": true, "exclude_ids": []} | 复核=通过
-2026-12-10 18:34:02 | 输入=C:\Users\WJXLOVE\WorkBuddy\2026-12-10-18-03-07\02-statistics\复核数据\cleaned_keep.csv | 输入行数=5853 | 筛选后=5853 | 方案=keep（主方案：保留33笔高额并用is_outlier标记） | 筛选={"month": "", "company": "", "type": "", "include_abnormal": true, "exclude_ids": []} | 复核=通过
